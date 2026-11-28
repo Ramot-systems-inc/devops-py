@@ -7,7 +7,7 @@ byte-identical across them.
 ## Install
 
 ```bash
-pip install --extra-index-url https://system-b90.github.io/.github/pypi/ sb90-devops
+pip install --extra-index-url https://ramot-systems-inc.github.io/.github/pypi/ sb90-devops
 ```
 
 ## API
