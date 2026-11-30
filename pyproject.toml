@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "sb90-devops"
 dynamic = ["version"]
-description = "Shared dev-ops helpers for System-B90 repo tooling — process lifecycle and reachability probes used by each repo's tools.py CLI."
+description = "Shared dev-ops helpers for Ramot Systems repo tooling — process lifecycle and reachability probes used by each repo's tools.py CLI."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Michael K. Steinberg", email = "m.kuper.steinberg@gmail.com" }]
 license = { text = "Proprietary" }
-keywords = ["devops", "tooling", "system-b90"]
+keywords = ["devops", "tooling", "ramot-systems-inc"]
 # No runtime dependencies on purpose: this is imported by scripts/tools_impl.py
 # in every repo, including before that repo's own dev deps are installed.
 dependencies = []
@@ -23,8 +23,8 @@ dev = ["pytest>=8.0.0"]
 lint = ["ruff==0.16.9", "mypy==2.3.0"]
 
 [project.urls]
-Homepage = "https://github.com/System-B90/devops-py"
-Repository = "https://github.com/System-B90/devops-py"
+Homepage = "https://github.com/Ramot-systems-inc/devops-py"
+Repository = "https://github.com/Ramot-systems-inc/devops-py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["sb90_devops"]

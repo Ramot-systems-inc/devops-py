@@ -32,7 +32,7 @@ def test_env_var_order_wins(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_npmrc_used_when_env_empty(tmp_path: Path) -> None:
     (tmp_path / ".npmrc").write_text(
-        "@system-b90:registry=https://npm.pkg.github.com\n"
+        "@ramot-systems-inc:registry=https://npm.pkg.github.com\n"
         "  //npm.pkg.github.com/:_authToken=from-npmrc  \n",
         encoding="utf-8",
     )

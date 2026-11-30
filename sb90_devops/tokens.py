@@ -67,7 +67,7 @@ def find_token(
 
 
 def find_npm_token() -> str | None:
-    """Token for pulling @system-b90/* from GitHub Packages."""
+    """Token for pulling @ramot-systems-inc/* from GitHub Packages."""
     return find_token(NPM_TOKEN_VARS)
 
 
