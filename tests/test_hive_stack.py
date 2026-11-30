@@ -36,7 +36,7 @@ def test_hive_images_and_registry_names() -> None:
     assert hive_stack.hive_images(listing) == ["hive/core:latest", "hive/nginx"]
     assert (
         hive_stack.registry_image("hive/core:latest", "abc")
-        == "ghcr.io/system-b90/hive/core:abc"
+        == "ghcr.io/ramot-systems-inc/hive/core:abc"
     )
 
 

@@ -17,12 +17,12 @@ from pathlib import Path
 from sb90_devops.net import https_ok
 from sb90_devops.tokens import find_registry_token
 
-PYHIVE_REPO_URL = "https://github.com/System-B90/pyhive.git"
+PYHIVE_REPO_URL = "https://github.com/Ramot-systems-inc/pyhive.git"
 HIVE_HOST = "hive.test"
 # Hive's nginx binds 127.0.0.6 (pyhive hive-stack compose; `setup-hive`'s
 # `hive-host-ip` default) so it can share the host with an app's own proxy.
 HIVE_HOST_IP = "127.0.0.6"
-HIVE_REGISTRY_PREFIX = "ghcr.io/system-b90/hive"
+HIVE_REGISTRY_PREFIX = "ghcr.io/ramot-systems-inc/hive"
 ADMIN_USER = "admin"
 ADMIN_PASSWORD = "Password1"
 # Caps Hive's prod resource footprint, same as CI. docker-compose.yaml loads

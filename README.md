@@ -1,6 +1,6 @@
 # sb90-devops
 
-Shared dev-ops helpers for System-B90 repo tooling. Each repo keeps its own
+Shared dev-ops helpers for Ramot Systems repo tooling. Each repo keeps its own
 `tools.py` / `scripts/tools_impl.py` CLI; this package holds the parts that were
 byte-identical across them.
 
@@ -63,4 +63,4 @@ so both spawn helpers route *only those* through the shell. A blanket
 
 ## Consumers
 
-`Bluz`, `madash`, `peek-a-boo` — see issue System-B90/Bluz#226.
+`Bluz`, `madash`, `peek-a-boo` — see issue Ramot-systems-inc/Bluz#226.
