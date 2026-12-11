@@ -7,7 +7,7 @@ on:
     workflow_dispatch:
 
 jobs:
-    # GitHub-hosted on purpose, against the org CLAUDE.md default: this job is
+    # GitHub-hosted on purpose, against the org's self-hosted default: this job is
     # ~45s and only fires on PRs to a tiny package, and the self-hosted pool is
     # Linux-only. Every helper in proc.py branches on sys.platform and the
     # win32 branches are the ones that actually break, so a real Windows leg is
