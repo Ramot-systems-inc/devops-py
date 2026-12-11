@@ -46,7 +46,7 @@ Mirrors the `setup-hive` / `shared-hive-acquire` actions for local runs:
 from sb90_devops import hive_stack
 
 hive_stack.check_hosts({hive_stack.HIVE_HOST: hive_stack.HIVE_HOST_IP})
-stack = hive_stack.sync_stack(STATE_DIR / "pyhive-stack")  # sparse clone of pyhive
+stack = hive_stack.sync_stack(STATE_DIR / "hive-stack")  # hive-specs stacks/v8
 hive_stack.pull_images(stack)  # ghcr pull + retag
 hive_stack.init_stack(stack, wait_attempts=90)  # up, migrate, seed
 ```
