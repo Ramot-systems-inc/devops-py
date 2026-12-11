@@ -55,9 +55,18 @@ def test_sync_stack_requires_compose_file(
         hive_stack.sync_stack(clone, echo=warnings.append)
     assert warnings and "cache" in warnings[0]
 
-    (clone / "hive-stack").mkdir()
-    (clone / "hive-stack" / "docker-compose.yaml").write_text("", encoding="utf-8")
-    assert hive_stack.sync_stack(clone, echo=warnings.append) == clone / "hive-stack"
+    stack = clone / "stacks" / "v8"
+    stack.mkdir(parents=True)
+    (stack / "docker-compose.yaml").write_text("", encoding="utf-8")
+    assert hive_stack.sync_stack(clone, echo=warnings.append) == stack
+
+
+def test_sync_stack_refuses_an_old_pyhive_clone(tmp_path: Path) -> None:
+    (tmp_path / ".git").mkdir()
+    origin = "url = https://github.com/Ramot-systems-inc/pyhive.git"
+    (tmp_path / ".git" / "config").write_text(origin, encoding="utf-8")
+    with pytest.raises(hive_stack.HiveStackError, match="moved to hive-specs"):
+        hive_stack.sync_stack(tmp_path)
 
 
 def test_init_stack_runs_setup_sequence(

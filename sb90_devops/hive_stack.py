@@ -1,7 +1,7 @@
 """
 Name: hive_stack.py
-Purpose: Local Hive stack for dev/CI tooling: sync pyhive's hive-stack/, pull the
-         published images, boot and initialize it, and check hosts-file entries.
+Purpose: Local Hive 8 stack for dev/CI tooling: sync stacks/v8 from hive-specs, pull
+         the published images, boot and initialize it, and check hosts-file entries.
          Mirrors the `setup-hive` / `shared-hive-acquire` actions used in CI.
 Created: 2026-09-28
 Author: Michael K. Steinberg
@@ -17,9 +17,10 @@ from pathlib import Path
 from sb90_devops.net import https_ok
 from sb90_devops.tokens import find_registry_token
 
-PYHIVE_REPO_URL = "https://github.com/Ramot-systems-inc/pyhive.git"
+STACK_REPO_URL = "https://github.com/Ramot-systems-inc/hive-specs.git"
+STACK_DIR = "stacks/v8"
 HIVE_HOST = "hive.test"
-# Hive's nginx binds 127.0.0.6 (pyhive hive-stack compose; `setup-hive`'s
+# Hive's nginx binds 127.0.0.6 (the stack's compose file; `setup-hive`'s
 # `hive-host-ip` default) so it can share the host with an app's own proxy.
 HIVE_HOST_IP = "127.0.0.6"
 HIVE_REGISTRY_PREFIX = "ghcr.io/ramot-systems-inc/hive"
@@ -66,7 +67,14 @@ def check_hosts(wanted: Mapping[str, str]) -> None:
 
 
 def sync_stack(clone_dir: Path, echo: Echo = print) -> Path:
-    """Sparse-clones/refreshes pyhive's hive-stack/ into ``clone_dir``."""
+    """Sparse-clones/refreshes hive-specs' stacks/v8 into ``clone_dir``."""
+    config = clone_dir / ".git" / "config"
+    if config.exists() and "Ramot-systems-inc/pyhive" in config.read_text("utf-8"):
+        # Not deleted here: the old stack keeps its database inside the clone.
+        raise HiveStackError(
+            f"{clone_dir} is a clone of pyhive, but the Hive stacks moved to "
+            "hive-specs. Stop that Hive, delete the directory and run this again."
+        )
     if (clone_dir / ".git").exists():
         pull = subprocess.run(
             ["git", "-C", str(clone_dir), "pull", "--ff-only"],
@@ -75,7 +83,7 @@ def sync_stack(clone_dir: Path, echo: Echo = print) -> Path:
             check=False,
         )
         if pull.returncode != 0:
-            echo("warn: could not refresh pyhive hive-stack (offline?) - using cache")
+            echo("warn: could not refresh the Hive stack (offline?) - using cache")
     else:
         clone_dir.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
@@ -86,28 +94,20 @@ def sync_stack(clone_dir: Path, echo: Echo = print) -> Path:
                 "1",
                 "--filter=blob:none",
                 "--sparse",
-                PYHIVE_REPO_URL,
+                STACK_REPO_URL,
                 str(clone_dir),
             ],
             check=True,
         )
         subprocess.run(
-            [
-                "git",
-                "-C",
-                str(clone_dir),
-                "sparse-checkout",
-                "set",
-                "--no-cone",
-                "hive-stack",
-            ],
+            ["git", "-C", str(clone_dir), "sparse-checkout", "set", STACK_DIR],
             check=True,
         )
-    stack = clone_dir / "hive-stack"
+    stack = clone_dir / STACK_DIR
     if not (stack / "docker-compose.yaml").exists():
         raise HiveStackError(
-            "pyhive#hive-stack/docker-compose.yaml not found. "
-            "Has pyhive's 'Publish Hive Images' workflow run yet?"
+            f"hive-specs#{STACK_DIR}/docker-compose.yaml not found. "
+            "Has hive-specs' 'Publish Hive Images' workflow run yet?"
         )
     return stack
 
